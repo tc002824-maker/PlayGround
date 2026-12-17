@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101715">
+  <link rel="icon" href="data:,">
+  <title>Haul Rush — Road Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Haul Rush home"><span class="brand-mark">H</span><span>HAUL<span class="brand-light">RUSH</span></span></a>
+      <div class="route-tag"><span class="live-dot"></span> ROUTE 08 <span class="tag-divider">/</span> DESERT LOOP</div>
+      <button class="sound-button" id="soundBtn" aria-label="Toggle sound" title="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+
+    <section class="game-layout" aria-label="Truck driving game">
+      <aside class="mission-panel">
+        <div class="panel-kicker">TODAY'S RUN <span>01 / 03</span></div>
+        <div class="mission-title">The long<br>haul<span class="title-period">.</span></div>
+        <p class="mission-copy">Pick up the shipment and deliver it safely. Keep your eyes on the road.</p>
+        <div class="mission-card" id="missionCard">
+          <div class="mission-icon" id="missionIcon">↗</div>
+          <div><div class="card-label" id="missionLabel">NEXT STOP</div><strong id="missionText">Pick up cargo</strong></div>
+          <div class="card-arrow">→</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box"><span class="stat-label">DISTANCE</span><strong><span id="distance">0.0</span><small> km</small></strong></div>
+          <div class="stat-box"><span class="stat-label">CARGO</span><strong id="cargoStatus">EMPTY</strong></div>
+        </div>
+        <div class="health-wrap"><div class="health-head"><span>TRUCK CONDITION</span><span id="conditionText">100%</span></div><div class="health-bar"><i id="healthBar"></i></div></div>
+        <div class="tip"><span class="tip-icon">✦</span><span id="tipText">Smooth driving keeps your cargo safe.</span></div>
+      </aside>
+
+      <section class="road-card">
+        <div class="game-hud">
+          <div class="hud-pill speed-pill"><span class="speed-gauge">◉</span><div><strong id="speed">0</strong><small>KM/H</small></div></div>
+          <div class="hud-pill objective-pill"><span class="objective-dot"></span><div><small>OBJECTIVE</small><strong id="objective">PICK UP CARGO</strong></div></div>
+          <button class="pause-button" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+        </div>
+        <canvas id="gameCanvas" aria-label="Top-down road view. Use arrow keys or touch controls to drive."></canvas>
+        <div class="road-vignette"></div>
+        <div class="toast" id="toast" aria-live="polite"></div>
+        <div class="start-overlay" id="startOverlay">
+          <div class="overlay-icon">▣</div><div class="overlay-kicker">YOUR TRUCK IS READY</div>
+          <h2>Ready to<br>roll?</h2>
+          <p>Pick up your cargo. Beat the clock. Bring it home in one piece.</p>
+          <button class="start-button" id="startBtn">START YOUR RUN <span>→</span></button>
+          <div class="key-hint">OR USE <b>← →</b> TO STEER <span>·</span> <b>↑ ↓</b> SPEED</div>
+        </div>
+        <div class="result-overlay hidden" id="resultOverlay">
+          <div class="overlay-icon" id="resultIcon">✦</div><div class="overlay-kicker" id="resultKicker">DELIVERY COMPLETE</div>
+          <h2 id="resultTitle">Nice<br>driving.</h2><p id="resultCopy">Your cargo made it safely.</p>
+          <div class="result-score"><span>RUN SCORE</span><strong id="resultScore">0000</strong></div>
+          <button class="start-button" id="againBtn">DRIVE AGAIN <span>↻</span></button>
+        </div>
+        <div class="controls" aria-label="Driving controls">
+          <div class="steer-controls"><button class="control-button steer" data-control="left" aria-label="Steer left"><span>←</span><small>LEFT</small></button><button class="control-button steer" data-control="right" aria-label="Steer right"><span>→</span><small>RIGHT</small></button></div>
+          <div class="pedal-controls"><button class="control-button pedal brake" data-control="brake" aria-label="Brake"><span>−</span><small>BRAKE</small></button><button class="control-button pedal accelerate" data-control="accelerate" aria-label="Accelerate"><span>＋</span><small>GO</small></button></div>
+        </div>
+        <div class="canvas-caption"><span><i></i> LIVE ROAD VIEW</span><span>KEEP IT BETWEEN THE LINES</span></div>
+      </section>
+    </section>
+    <footer><span>HAUL RUSH <b>© 2025</b></span><span class="footer-center">ONE ROAD. ONE BIG DELIVERY.</span><span>MADE FOR THE OPEN ROAD <b>↗</b></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
